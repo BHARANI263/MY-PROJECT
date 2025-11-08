@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gulf of Mannar — Ultimate Nature Guide (Bharani, Class 8 C)</title>
+<style>
+  :root{
+    --bg1:#00111a;
+    --bg2:#001b2b;
+    --card:#072029;
+    --accent:#00e6e6;
+    --glow:#00ffd6;
+    --muted:#95dfe6;
+    --text:#e6fbfb;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:var(--text);background:linear-gradient(180deg,var(--bg1) 0%, var(--bg2) 70%);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+
+  /* ---------- header / title ---------- */
+  header{padding:32px 18px 8px; text-align:center; position:relative; z-index:25}
+  .title{font-size:34px;margin:0;color:var(--glow);letter-spacing:0.6px;text-shadow:0 0 14px rgba(0,240,214,0.12), 0 0 28px rgba(0,194,255,0.06)}
+  @keyframes floatTitle {0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+  .title{animation:floatTitle 6s ease-in-out infinite}
+  .subtitle{margin-top:8px;color:var(--muted);font-size:14px}
+
+  /* ---------- container ---------- */
+  .container{max-width:1150px;margin:20px auto;padding:0 18px;position:relative;z-index:4}
+
+  /* ---------- bubbles & background fish ---------- */
+  .bubble-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .bubble{position:absolute;border-radius:50%;background:rgba(0,230,210,0.12);box-shadow:0 0 10px rgba(0,230,210,0.06);animation:rise linear infinite}
+  @keyframes rise{from{transform:translateY(0) scale(1);opacity:1}to{transform:translateY(-120vh) scale(1.3);opacity:0}}
+
+  .bg-fish{position:fixed;left:-260px;top:8%;width:220px;opacity:0.07;z-index:0;filter:blur(1px);animation:swimBg 28s linear infinite}
+  @keyframes swimBg{0%{transform:translateX(-10px)}50%{transform:translateX(120vw)}100%{transform:translateX(-10px)}}
+
+  /* ---------- hero image ---------- */
+  .hero{border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,0.6);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));position:relative}
+  .hero img{display:block;width:100%;height:auto;object-fit:cover;transition:transform .9s cubic-bezier(.2,.9,.3,1),box-shadow .6s;animation:heroFloat 8s ease-in-out infinite,fadeInUp .9s ease both}
+  @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .hero .caption{position:absolute;left:18px;bottom:14px;background:linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.18));padding:8px 12px;border-radius:8px;color:white;font-weight:800}
+
+  /* ---------- sub images row ---------- */
+  .image-row{display:flex;gap:18px;margin-top:18px}
+  .image-card{flex:1;border-radius:12px;Overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));box-shadow:0 12px 40px rgba(0,0,0,0.6);position:relative;transition:transform .45s}
+  .image-card img{width:100%;height:280px;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.2,.9,.3,1),box-shadow .45s}
+  .image-card:hover img{transform:scale(1.08);box-shadow:0 30px 60px rgba(0,200,200,0.08)}
+  .image-caption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,0.46);color:#fff;padding:8px 10px;border-radius:8px;font-weight:800}
+
+  /* ---------- cards / sections ---------- */
+  .card{background:linear-gradient(180deg, rgba(7,22,32,0.94), rgba(5,12,18,0.94));padding:22px;border-radius:12px;margin-top:20px;box-shadow:0 18px 60px rgba(0,0,0,0.6);border-left:6px solid var(--accent);opacity:0;transform:translateY(16px) scale(.997);transition:all .9s cubic-bezier(.2,.9,.3,1)}
+  .card.visible{opacity:1;transform:translateY(0) scale(1)}
+  h2{color:var(--accent);margin:0 0 12px;font-size:20px;text-shadow:0 6px 18px rgba(0,200,220,0.03)}
+  p,li{color:var(--text);line-height:1.75;font-size:15.8px;margin:0 0 12px;text-align:justify}
+  ul{margin-left:18px;margin-bottom:12px}
+
+  /* word-by-word reveal helper */
+  .w{opacity:0;display:inline-block;transform:translateY(6px);transition:all .22s ease;margin-right:4px} /* <-- tiny gap added here */
+  .w.visible{opacity:1;transform:translateY(0)}
+
+  /* counters */
+  .counters{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .counter{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));padding:10px;border-radius:10px;min-width:140px;text-align:center}
+  .counter strong{display:block;font-size:20px;color:var(--glow);font-weight:900}
+  .counter small{color:var(--muted)}
+
+  /* ---------- footer with orbiting fishes & THANK YOU ---------- */
+  footer{margin-top:28px;padding:36px 18px 120px;position:relative;overflow:visible;text-align:center}
+  .creator-box{display:inline-block;position:relative;padding:18px 28px;border-radius:14px;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(255,255,255,0.01));box-shadow:0 12px 40px rgba(0,0,0,0.6);border:1px solid rgba(0,195,220,0.06)}
+  .creator-text{font-weight:800;color:var(--glow);font-size:18px;text-shadow:0 0 12px rgba(0,240,214,0.08)}
+  /* orbit container centered on creator-box */
+  .orbit{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:5}
+  .orbit .orbit-fish{position:absolute;left:50%;top:50%;transform-origin:-80px 0;width:14px;height:14px;border-radius:50%}
+  .orbit .f1{transform:rotate(0deg) translateX(-80px);animation:orbit1 10s linear infinite}
+  .orbit .f2{transform:rotate(120deg) translateX(-100px);width:12px;height:12px;animation:orbit2 12s linear infinite}
+  .orbit .f3{transform:rotate(240deg) translateX(-120px);width:16px;height:16px;animation:orbit3 14s linear infinite}
+  @keyframes orbit1{0%{transform:rotate(0deg) translateX(-80px)}100%{transform:rotate(360deg) translateX(-80px)}}
+  @keyframes orbit2{0%{transform:rotate(120deg) translateX(-100px)}100%{transform:rotate(480deg) translateX(-100px)}}
+  @keyframes orbit3{0%{transform:rotate(240deg) translateX(-120px)}100%{transform:rotate(600deg) translateX(-120px)}}
+  .orbit .orbit-fish::before{
+    content:"";display:block;width:100%;height:100%;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #00fff0, #00aaff 45%, #ff6fe7 100%);
+    box-shadow:0 0 18px rgba(0,255,230,0.95);
+    opacity:0.98;
+  }
+
+  .thankyou{font-size:56px;color:var(--accent);margin-top:28px;font-weight:900;text-shadow:0 8px 40px rgba(0,200,220,0.06)}
+  .thankwrap{position:relative;display:inline-block;margin-top:14px}
+
+  /* small responsive */
+  @media(max-width:940px){
+    .image-card img{height:200px;object-fit:cover}
+    .hero img{max-height:520px;object-fit:cover}
+    .orbit{width:180px;height:180px}
+    .thankyou{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- floating rays / subtle background fish -->
+  <div class="bubble-layer" id="bubbleLayer" aria-hidden="true"></div>
+
+  <!-- decorative background fish (SVG inline small) -->
+  <img class="bg-fish" src="data:image/svg+xml;utf8,
+    <svg xmlns='http://www.w3.org/2000/svg' width='220' height='80' viewBox='0 0 220 80'>
+      <path fill='%2300b3cc' opacity='0.10' d='M2 40c10-12 40-24 86-24 2 0 4 .4 6 1C98 17 124 14 178 12c-36 12-64 24-96 36C50 56 20 54 2 40z'/>
+    </svg>" alt="" aria-hidden="true">
+
+  <header>
+    <h1 class="title">Gulf of Mannar — Jewel of the Indian Ocean</h1>
+    <p class="subtitle">An illustrated nature guide — ecological, economic & cultural importance (Tamil Nadu)</p>
+  </header>
+
+  <main class="container" role="main">
+
+    <!-- HERO main image (spot.png) -->
+    <section class="hero card reveal" id="heroSection">
+      <img src="spot.png" alt="Gulf of Mannar main view" id="mainImg">
+      <div class="caption">Spotlight: Gulf of Mannar — coral gardens, seagrass meadows and islands</div>
+    </section>
+
+    <!-- two animated images below main -->
+    <div class="image-row" style="z-index:6;position:relative">
+      <div class="image-card card reveal">
+        <img src="coral.png" alt="Coral ecosystem (Gulf of Mannar)" loading="auto">
+        <div class="image-caption">Coral Reefs — biodiversity hotspots</div>
+      </div>
+      <div class="image-card card reveal">
+        <img src="dugong.png" alt="Dugong in seagrass (Gulf of Mannar)" loading="auto">
+        <div class="image-caption">Dugong & Seagrass — gentle grazers</div>
+      </div>
+    </div>
+
+    <!-- LONG detailed content sections (very long) -->
+    <section class="card reveal" id="intro">
+      <h2>Introduction — a living seascape</h2>
+      <p class="reveal-para">
+        The Gulf of Mannar lies along the southeastern coast of India, in the state of Tamil Nadu, stretching from Rameswaram in the north to
+        Tuticorin in the south. Declared India’s first Marine Biosphere Reserve, the area includes a chain of islands, coral reefs, seagrass beds,
+        and mangrove fringes that together form one of the world’s most productive coastal ecosystems. For centuries this seascape supported
+        pearl fisheries, small-scale trade and a rich coastal culture. Today it is a focus of scientific investigation, community-based
+        conservation and blue-economy innovation, combining traditional knowledge with modern restoration science.
+      </p>
+
+      <p class="reveal-para">
+        The mosaic of habitats — from shallow lagoons to coral pinnacles — generates life-support services that reach beyond coastal communities.
+        They regulate coastal microclimates, store carbon in sediments (blue carbon), produce oxygen, and recycle nutrients so that marine
+        food webs remain productive. For students and researchers, Mannar provides living classrooms for understanding ecology, social science,
+        and sustainable development intertwined at a landscape scale.
+      </p>
+    </section>
+
+    <section class="card reveal" id="biodiversity">
+      <h2>Detailed Marine Biodiversity (with species facts)</h2>
+      <p class="reveal-para">
+        The Gulf of Mannar supports over 3,600 recorded species, spanning corals, fishes, mollusks, crustaceans, marine algae, sponges and marine mammals.
+        Notable records include 117 species of hard corals, 13 seagrass species, more than 500 reef fish species, and numerous invertebrates such as
+        sea cucumbers, gastropods and cephalopods. Dugongs (Dugong dugon) graze seagrass meadows here and are a flagship species indicating habitat health.
+      </p>
+
+      <p class="reveal-para">
+        Species facts: certain sponge and algae species in Mannar produce compounds being researched for pharmaceutical use; sea cucumbers help recycle
+        organic matter and keep sediments healthy; reef fish diversity includes both small cryptic species that maintain reef function and larger
+        predatory fishes that structure food webs. This taxonomic diversity lends resilience to the system — multiple species can fulfil similar roles,
+        helping the ecosystem recover after localized stresses.
+      </p>
+    </section>
+
+    <section class="card reveal" id="corals">
+      <h2>Coral Ecosystems & Their Global Role</h2>
+      <p class="reveal-para">
+        Coral reefs are living structures formed by calcifying animals (corals) that build complex three-dimensional habitats. In Mannar, reef flats,
+        fringing reefs and patch reefs host corals that provide shelter, feeding grounds and breeding habitat for myriad organisms. Reefs act
+        as coastal armor — dissipating wave energy and protecting shorelines from erosion. They also play a global role: reefs are biodiversity
+        hotspots and critical for livelihoods in tropical countries, while serving as indicators of ocean warming through bleaching events.
+      </p>
+
+      <p class="reveal-para">
+        Active conservation in Mannar includes coral nurseries where broken or degraded coral fragments are grown in protected nurseries and later
+        transplanted to damaged reefs. These restoration methods, combined with local fishing regulation and reduced land-based pollution, have
+        delivered measurable gains in reef cover in pilot sites.
+      </p>
+    </section>
+
+    <section class="card reveal" id="seagrass">
+      <h2>Seagrass Beds & Dugong Habitat Importance</h2>
+      <p class="reveal-para">
+        Seagrass meadows are underwater flowering plants that create extensive carpets in shallow, sheltered waters. They are some of the most
+        efficient natural carbon sinks per unit area, storing carbon in their root-mat and sediments for centuries — an important contribution
+        to the “blue carbon” ledger. In the Gulf of Mannar, seagrasses provide essential grazing grounds for dugongs and feeding grounds for
+        sea turtles; they also offer nursery habitats for juvenile fishes and shrimps that support coastal fisheries.
+      </p>
+
+      <p class="reveal-para">
+        Protecting seagrass is therefore a triple benefit: it conserves endangered megafauna (dugongs), sustains fisheries for local people,
+        and stores carbon to mitigate climate change impacts. Seagrass restoration projects — transplanting healthy shoots into degraded beds —
+        are part of current conservation practice.
+      </p>
+    </section>
+
+    <section class="card reveal" id="ecology-economy">
+      <h2>Ecological Importance — Why Mannar Supports Life</h2>
+      <ul>
+        <li><strong>Biodiversity support:</strong> Multiple habitat types create niches across trophic levels, from plankton to apex predators.</li>
+        <li><strong>Nursery functions:</strong> Shallow lagoons and seagrass meadows boost juvenile survival, underpinning future fish stocks.</li>
+        <li><strong>Water purification:</strong> Mangroves and seagrasses trap sediments and nutrients, improving water clarity and reef health.</li>
+        <li><strong>Coastal protection:</strong> Coral reefs and shoals reduce wave energy, lowering erosion and preventing property damage.</li>
+        <li><strong>Blue carbon:</strong> Seagrasses and mangroves sequester carbon in sediments, contributing to climate regulation.</li>
+        <li><strong>Scientific & genetic resources:</strong> Unique compounds from marine organisms have promising pharmaceutical potential.</li>
+      </ul>
+
+      <h2 style="margin-top:18px">Economic Importance — Sustaining People & Local Economies</h2>
+      <p class="reveal-para">
+        The Gulf of Mannar is a foundation for livelihoods: artisanal fisheries provide protein and income for coastal households, seaweed farming
+        creates alternative income streams, and heritage crafts (shell ornaments, pearls) reflect cultural economies. Eco-tourism — snorkeling,
+        guided island visits, and wildlife watching — provides jobs in guiding, hospitality, and transport.
+      </p>
+
+      <p class="reveal-para">
+        Economically, ecosystem services deliver both direct earnings and avoided costs: healthy reefs reduce the need for expensive coastal defenses;
+        fisheries supported by nursery habitats maintain food security; sustainable seaweed businesses supply raw material to food, cosmetic and pharmaceutical
+        industries. Investments in reef and seagrass restoration often yield high returns through increased fish catch and tourism income in restored areas.
+      </p>
+    </section>
+
+    <section class="card reveal" id="threats">
+      <h2>Threats to Gulf of Mannar</h2>
+      <p class="reveal-para">
+        Despite its value, Mannar faces multiple threats: rising sea temperatures leading to coral bleaching, destructive fishing gear (trawls, dynamite),
+        coastal development that increases runoff and sedimentation, plastic pollution, and illegal harvesting of vulnerable species. Shipping traffic and
+        accidental spills also pose episodic risks. Degraded water quality can hamper reef recovery and reduce seagrass resilience.
+      </p>
+
+      <p class="reveal-para">
+        These threats are cumulative — climate pressure plus local human stressors make recovery harder. Addressing the root causes requires both global
+        climate action and local measures: improved waste management, regulated gear, protected no-take zones, and community stewardship.
+      </p>
+    </section>
+
+    <section class="card reveal" id="conservation">
+      <h2>Conservation Actions & Future Vision</h2>
+      <p class="reveal-para">
+        Conservation efforts include the designation of protected islands, community-led fisheries management, coral nursery programs, seagrass
+        transplantation, and pollution control initiatives. The Gulf of Mannar Biosphere Reserve Trust coordinates research, patrols, and restoration.
+        Local communities are central to success: co-management schemes that provide alternatives to destructive fishing, seaweed cultivation training,
+        and eco-tourism income have shown positive outcomes in pilot areas.
+      </p>
+
+      <p class="reveal-para">
+        The future vision is a balanced Blue Economy that marries livelihood security with ecological restoration: renewable ocean energy, sustainable
+        aquaculture, low-impact tourism, and citizen science monitoring. Education and youth involvement — like your project — are critical to building
+        long-term stewardship.
+      </p>
+
+      <div class="counters" aria-hidden="true">
+        <div class="counter"><strong id="cntSpecies">0</strong><small> species (approx.)</small></div>
+        <div class="counter"><strong id="cntIslands">0</strong><small> islands protected</small></div>
+        <div class="counter"><strong id="cntYears">0</strong><small> years since reserve</small></div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="howtohelp">
+      <h2>How You Can Help — Practical Steps</h2>
+      <ul>
+        <li>Reduce single-use plastics and join coastal clean-ups.</li>
+        <li>Support community conservation efforts and fair-trade marine products.</li>
+        <li>Promote eco-friendly tourism and report illegal activities.</li>
+        <li>Learn, share and involve youth groups in citizen science monitoring.</li>
+      </ul>
+
+      <p class="reveal-para">
+        Youth responsibility is essential: small actions — reducing plastic, learning sustainable practices, and supporting local conservation — accumulate
+        into real change. Projects like reef restoration days, school awareness drives, and local beach surveys empower students and secure coastal futures.
+      </p>
+    </section>
+
+    <!-- footer with your name and orbiting fishes + THANK YOU -->
+    <footer>
+      <div class="creator-box" aria-label="Creator information">
+        <div class="creator-text">Created by <strong>Bharani </strong> · Class 8 C · Sri Gurukulam Senior Secondary School . Hosur. Tamil Nadu</div>
+
+        <!-- orbit container: fishes rotate around this central point -->
+        <div class="orbit" aria-hidden="true" title="Glowing fishes orbiting the creator name">
+          <div class="orbit-fish f1"></div>
+          <div class="orbit-fish f2"></div>
+          <div class="orbit-fish f3"></div>
+        </div>
+      </div>
+
+      <div class="thankwrap">
+        <div class="thankyou" aria-hidden="true">THANK YOU BY "BP"</div>
+      </div>
+      <!-- PDF links (offline mode with glow hover effect) -->
+<div style="margin-top:40px;text-align:left;line-height:2;">
+  <style>
+    .info-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      transition: all 0.3s ease;
+      text-shadow: 0 0 10px rgba(0,255,230,0.12);
+    }
+    .info-link:hover {
+      color: var(--glow);
+      text-shadow: 0 0 14px rgba(0,255,230,0.6), 0 0 28px rgba(0,255,230,0.3);
+      transform: translateX(4px);
+    }
+  </style>
+
+  <a href="More_About_Mannar.pdf" target="_blank" class="info-link">
+    📄 Open "More About Mannar"
+  </a>
+
+  <a href="Gulf_Of_Mannar_Sites_Information.pdf" target="_blank" class="info-link">
+    🌊 Gulf Of Mannar Sites Information
+  </a>
+
+  <a href="Central_Marine_Fisheries_Researches.pdf" target="_blank" class="info-link">
+    🐟 Central Marine Fisheries Researches
+  </a>
+</div>
+
+    </footer>
+
+  </main>
+
+<script>
+/* =========================
+   BUBBLES GENERATION
+   ========================= */
+(function createBubbles(){
+  const layer = document.getElementById('bubbleLayer');
+  if(!layer) return;
+  for(let i=0;i<24;i++){
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 8 + Math.random()*56;
+    b.style.width = b.style.height = size + 'px';
+    b.style.left = (Math.random()*100) + 'vw';
+    b.style.bottom = - (20 + Math.random()*120) + 'px';
+    b.style.opacity = 0.08 + Math.random()*0.3;
+    const dur = 8 + Math.random()*14;
+    b.style.animationDuration = dur + 's';
+    b.style.animationDelay = (Math.random()*6) + 's';
+    layer.appendChild(b);
+  }
+})();
+
+/* =========================
+   BACKGROUND FISH ALT (decorative)
+   ========================= */
+/* already inserted as an img in DOM; CSS animates it */
+
+/* =========================
+   SCROLL-REVEAL & WORD-BY-WORD
+   ========================= */
+const cardObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      // reveal paragraph words inside
+      const paras = entry.target.querySelectorAll('.reveal-para');
+      paras.forEach(p => startWordReveal(p));
+    }
+  });
+},{threshold:0.18});
+
+document.querySelectorAll('.card').forEach(card => cardObserver.observe(card));
+
+function startWordReveal(paragraph){
+  if(paragraph.dataset.revealed) return;
+  paragraph.dataset.revealed = '1';
+  const text = paragraph.innerText.trim();
+  if(!text) return;
+  paragraph.innerHTML = '';
+  const words = text.split(/\s+/);
+  words.forEach((w,i)=>{
+    const span = document.createElement('span');
+    span.className = 'w';
+    span.textContent = w + (i === words.length - 1 ? '' : ' ');
+    paragraph.appendChild(span);
+  });
+  const spans = paragraph.querySelectorAll('.w');
+  const wordCount = spans.length;
+  // total time depends on number of words (fast: ~50ms per word, capped)
+  const per = Math.max(28, Math.min(80, Math.round(2000 / Math.max(10, wordCount/6)))); // adjusted fast pacing
+  spans.forEach((s, idx) => setTimeout(()=> s.classList.add('visible'), Math.round(idx * per)));
+}
+
+/* reveal any card in view on load */
+window.addEventListener('load', ()=>{
+  document.querySelectorAll('.card').forEach(card=>{
+    const r = card.getBoundingClientRect();
+    if(r.top < window.innerHeight - 80){
+      card.classList.add('visible');
+      card.querySelectorAll('.reveal-para').forEach(p => startWordReveal(p));
+    }
+  });
+});
+
+/* =========================
+   COUNTERS (digit-by-digit)
+   ========================= */
+(function counters(){
+  const elSpecies = document.getElementById('cntSpecies');
+  const elIslands = document.getElementById('cntIslands');
+  const elYears = document.getElementById('cntYears');
+  const targetEl = document.getElementById('conservation') || document.getElementById('threats') || document.getElementById('ecology-economy');
+  if(!targetEl) return;
+  let fired = false;
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting && !fired){
+        fired = true;
+        animateNumber(elSpecies, 3600, 1400);
+        animateNumber(elIslands, 21, 1200);
+        animateNumber(elYears, 36, 1200);
+        obs.disconnect();
+      }
+    });
+  }, {threshold:0.5});
+  obs.observe(targetEl);
+
+  function animateNumber(el, to, dur){
+    if(!el) return;
+    let start = 0;
+    const steps = Math.max(25, Math.round(dur/30));
+    const stepVal = Math.ceil(to/steps);
+    const iv = setInterval(()=>{
+      start += stepVal;
+      if(start >= to){ el.textContent = to; clearInterval(iv); } else el.textContent = start;
+    }, Math.round(dur/steps));
+  }
+})();
+
+/* =========================
+   IMAGE HOVER ZOOM (main image subtle zoom)
+   ========================= */
+const mainImg = document.getElementById('mainImg');
+if(mainImg){
+  mainImg.style.transition = 'transform .8s cubic-bezier(.2,.9,.3,1), box-shadow .5s';
+  mainImg.addEventListener('mouseover', ()=> mainImg.style.transform = 'scale(1.03)');
+  mainImg.addEventListener('mouseout', ()=> mainImg.style.transform = 'scale(1)');
+}
+
+/* =========================
+   ORBITING FISH COLORS (subtle hue shifts)
+   ========================= */
+(function animateOrbitColors(){
+  const style = document.createElement('style');
+  style.textContent = `
+    .orbit .orbit-fish::before { animation: hueShift 6s linear infinite; }
+    @keyframes hueShift {
+      0%{filter:hue-rotate(0deg)}
+      50%{filter:hue-rotate(90deg)}
+      100%{filter:hue-rotate(0deg)}
+    }`;
+  document.head.appendChild(style);
+})();
+
+/* =========================
+   INITIAL ORBIT POSITIONS (tiny jitter)
+   ========================= */
+(function jitterOrbit(){
+  const fs = document.querySelectorAll('.orbit .orbit-fish');
+  fs.forEach((f, idx)=>{
+    const angle = (idx * 120) + Math.floor(Math.random()*40 - 20);
+    f.style.transform = `rotate(${angle}deg) translateX(-${80 + idx*12}px)`;
+  });
+})();
+
+/* =========================
+   IMAGE FALLBACKS
+   ========================= */
+document.querySelectorAll('img').forEach(img=>{
+  img.addEventListener('error', ()=>{ img.style.opacity = '0.6'; img.style.filter = 'grayscale(30%)'; console.warn('Image failed to load:', img.src); });
+});
+
+/* =========================
+   Accessibility: allow keyboard focus to reveal paragraphs (optional)
+   ========================= */
+document.addEventListener('keyup', (e)=>{
+  if(e.key === 'Home'){ window.scrollTo({top:0, behavior:'smooth'}); }
+});
+</script>
+</body>
+</html>
